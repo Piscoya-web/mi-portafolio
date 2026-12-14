@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Álbum Digital Familiar & Árbol Genealógico | Miguel Piscoya</title>
-  <meta name="description" content="Digitalizo los álbumes de tu familia, mejoro cada foto y armo un archivo privado en la web, con su árbol genealógico. Desde S/ 700." />
+  <meta name="description" content="Digitalizo los álbumes de tu familia, mejoro cada foto y armo un archivo privado en la web con su árbol genealógico. En Lima y a distancia. Desde S/ 700." />
   <meta property="og:title" content="Álbum Digital Familiar & Árbol Genealógico – Miguel Piscoya" />
   <meta property="og:description" content="Las fotos de tu familia, rescatadas y en un archivo privado con su árbol genealógico. Desde S/ 700." />
   <meta property="og:image" content="https://miguelpiscoya.com/archivo-familiar/versalles-despues.jpg" />
@@ -341,11 +341,12 @@
 
     function comparativas() {
       const caja = document.getElementById('comparativas');
+      const lugar = c => c[LANG].split('.')[0].replace(/"/g, '&quot;');
       caja.innerHTML = COMPARATIVAS.map(c => `
         <figure>
           <div class="comparar" style="--pos:50%">
-            <img src="archivo-familiar/${c.id}-despues.jpg" alt="" loading="lazy" width="1200">
-            <img class="antes" src="archivo-familiar/${c.id}-antes.jpg" alt="" loading="lazy">
+            <img src="archivo-familiar/${c.id}-despues.jpg" alt="${LANG === 'en' ? `Family photo, ${lugar(c)}, digitized and adjusted` : `Foto familiar, ${lugar(c)}, digitalizada y ajustada`}" loading="lazy" width="1200">
+            <img class="antes" src="archivo-familiar/${c.id}-antes.jpg" alt="${LANG === 'en' ? `Family photo, ${lugar(c)}, before digitizing` : `Foto familiar, ${lugar(c)}, antes de digitalizar`}" loading="lazy">
             <span class="etq a">${LANG === 'en' ? 'Before' : 'Antes'}</span><span class="etq d">${LANG === 'en' ? 'After' : 'Después'}</span>
             <span class="linea"></span>
             <input type="range" min="0" max="100" value="50" aria-label="${LANG === 'en' ? 'Compare before and after' : 'Comparar antes y después'}">

@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Fotos de Producto y Catálogo con IA | Miguel Piscoya</title>
-  <meta name="description" content="Convierto las fotos de celular de tus prendas en fotos de catálogo con modelos y locación, hechas con IA. 4 tomas por producto y catálogo listo para vender." />
-  <meta property="og:title" content="Fotos de Producto y Catálogo con IA – Miguel Piscoya" />
+  <title>Fotos de Catálogo con IA para Tiendas de Ropa | Miguel Piscoya</title>
+  <meta name="description" content="Convierto las fotos de celular de tus prendas en fotos de catálogo con modelo, hechas con IA. Para tiendas de ropa en Lima y todo el Perú. Desde S/ 60." />
+  <meta property="og:title" content="Fotos de Catálogo con IA para Tiendas de Ropa – Miguel Piscoya" />
   <meta property="og:description" content="De la foto de celular a la foto de catálogo con modelo, sin sesión de fotos. 4 tomas por producto." />
   <meta property="og:image" content="https://miguelpiscoya.com/catalogo-ia/naranja-despues.jpg" />
   <meta property="og:url" content="https://miguelpiscoya.com/catalogo-ia" />
@@ -343,7 +343,7 @@
             <div class="moda-before"><img loading="lazy" src="moda-ia/${c.img}-antes.webp" alt=""><span></span></div>
           </div>
           <div class="moda-meta"><h3></h3><p></p></div>`;
-        card.querySelector('.moda-after').alt = titulo;
+        card.querySelector('.moda-after').alt = LANG === 'en' ? `${titulo}: catalog photo with a model, made with AI` : `${titulo}: foto de catálogo con modelo hecha con IA`;
         card.querySelector('.moda-before img').alt = `${titulo} – ${antes}`;
         card.querySelector('.moda-before span').textContent = antes;
         card.querySelector('h3').textContent = titulo;
@@ -437,7 +437,7 @@
         const k = el.dataset.t, v = l === 'en' ? EN[k] : ES[k];
         if (v !== undefined) el.innerHTML = v;
       });
-      document.title = l === 'en' ? 'AI Product & Catalog Photos | Miguel Piscoya' : 'Fotos de Producto y Catálogo con IA | Miguel Piscoya';
+      document.title = l === 'en' ? 'AI Product & Catalog Photos | Miguel Piscoya' : 'Fotos de Catálogo con IA para Tiendas de Ropa | Miguel Piscoya';
       ['waHero', 'waCierre'].forEach(id => { document.getElementById(id).href = 'https://wa.me/51943753742?text=' + encodeURIComponent(MSG[l]); });
       casos();
       ejemplos();
