@@ -44,6 +44,7 @@
             { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Contenido con IA para marcas" } },
             { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Fotos de producto y catálogo con IA", "url": "https://www.miguelpiscoya.com/catalogo-ia" } },
             { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Álbum digital familiar y árbol genealógico", "url": "https://www.miguelpiscoya.com/archivo-familiar" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Video institucional y corporativo", "url": "https://www.miguelpiscoya.com/#videos" } },
             { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Diseño web para marcas y profesionales" } },
             { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Cobertura fotográfica de eventos educativos", "url": "https://www.miguelpiscoya.com/dossier" } },
             { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Branding y dirección de arte" } }
@@ -1353,32 +1354,36 @@
       audiovisual: {
         id: "servicio-audiovisual",
         es: {
-          title: "Producción Audiovisual",
-          shortDesc: "Storytelling en movimiento. Guionización, dirección y realización de piezas audiovisuales que emocionan y comunican.",
-          propValue: "Storytelling dinámico adaptado a formatos digitales y corporativos. Convertimos objetivos de comunicación en piezas de alto valor emocional.",
+          title: "Video Institucional y Corporativo",
+          shortDesc: "Videos para instituciones y empresas: entrevistas, cobertura de eventos, transmisiones en vivo y reels de marca. Desde la idea hasta la edición final.",
+          propValue: "Videos que comunican con claridad y emoción lo que hace tu institución o empresa: guion, grabación, edición y música en un solo servicio, con entrega lista para web y redes.",
           itemsTitle: "¿Qué abarca el servicio?",
           items: [
-            "<strong>Preproducción Estratégica:</strong> Desarrollo de guiones, storyboards y planificación logística de rodaje.",
-            "<strong>Realización & Rodaje:</strong> Cobertura con equipos de alta definición en campo, locación o estudio.",
-            "<strong>Formatos para Redes (Reels / TikTok):</strong> Edición ágil de videos verticales con ritmo, subtitulado dinámico y estrategia de retención.",
-            "<strong>Videos Institucionales & Testimoniales:</strong> Piezas de impacto para comunicación interna, reputación de marca o programas de capacitación."
+            "<strong>Video institucional:</strong> Piezas de hasta 3 minutos sobre tu institución, tus programas o tu equipo, con guion, grabación y edición.",
+            "<strong>Entrevistas y testimonios:</strong> Historias reales de personas, para comunicación interna o reputación de marca.",
+            "<strong>Cobertura de eventos y transmisiones en vivo:</strong> Registro y resumen en video de tus actividades.",
+            "<strong>Reels y clips para redes:</strong> Videos verticales con ritmo y subtítulos, listos para Instagram, TikTok y YouTube Shorts."
           ],
           idealTitle: "Ideal para:",
-          ideal: "Marcas que buscan impulsar su contenido digital, organizaciones con proyectos sociales/educativos e instituciones."
+          ideal: "Instituciones públicas y educativas, empresas, ONG y organizaciones con proyectos sociales que necesitan contar su trabajo en video.",
+          moreLink: "#videos",
+          moreLabel: "Ver videos realizados"
         },
         en: {
-          title: "Audiovisual Production",
-          shortDesc: "Storytelling in motion. Script, direction and production of videos that move and communicate.",
-          propValue: "Dynamic storytelling adapted to digital and corporate formats. We convert communication goals into high-impact visual pieces.",
+          title: "Institutional & Corporate Video",
+          shortDesc: "Videos for institutions and companies: interviews, event coverage, live streams and brand reels. From the idea to the final edit.",
+          propValue: "Videos that communicate clearly and warmly what your institution or company does: script, filming, editing and music in a single service, delivered ready for web and social media.",
           itemsTitle: "What does this service include?",
           items: [
-            "<strong>Strategic Pre-production:</strong> Scriptwriting, storyboards, and shoot logistics planning.",
-            "<strong>Filming & Directing:</strong> Coverage with high-definition equipment on field, location, or studio.",
-            "<strong>Social Media Formats (Reels / TikTok):</strong> Agile vertical video editing with tempo, dynamic subtitles, and retention hooks.",
-            "<strong>Institutional & Testimonial Videos:</strong> Impactful pieces for internal communication, brand reputation, or training programs."
+            "<strong>Institutional video:</strong> Pieces of up to 3 minutes about your institution, programs or team, with script, filming and editing.",
+            "<strong>Interviews and testimonials:</strong> Real stories from real people, for internal communication or brand reputation.",
+            "<strong>Event coverage and live streaming:</strong> Video records and recaps of your activities.",
+            "<strong>Reels and social clips:</strong> Vertical videos with pace and subtitles, ready for Instagram, TikTok and YouTube Shorts."
           ],
           idealTitle: "Ideal for:",
-          ideal: "Brands aiming to boost digital content, organizations with social/educational projects, and institutions."
+          ideal: "Public and educational institutions, companies, NGOs and organizations with social projects that need to tell their work on video.",
+          moreLink: "#videos",
+          moreLabel: "See videos"
         }
       },
       consultoria: {
@@ -1647,7 +1652,8 @@
 
       // Prioridad: 3 servicios principales primero, el resto después
       const MAIN = ["catalogo", "colegios", "familia"];
-      const ordered = MAIN.concat(Object.keys(SERVICES_DATA).filter(k => !MAIN.includes(k)));
+      const SECOND = ["audiovisual"];
+      const ordered = MAIN.concat(SECOND, Object.keys(SERVICES_DATA).filter(k => !MAIN.includes(k) && !SECOND.includes(k)));
 
       ordered.forEach((key, i) => {
         const item = SERVICES_DATA[key];
@@ -1705,7 +1711,7 @@
         <h4>${info.idealTitle}</h4>
         <p style="color:#555; margin:0;">${info.ideal}</p>
         <div style="margin-top:32px; display:flex; flex-wrap:wrap; gap:10px; justify-content:flex-end;">
-          ${info.moreLink ? `<a href="${info.moreLink}" class="btn" style="font-size:13px; height:42px;">${info.moreLabel}</a>` : ''}
+          ${info.moreLink ? `<a href="${info.moreLink}" class="btn" style="font-size:13px; height:42px;"${info.moreLink.startsWith('#') ? ` onclick="event.preventDefault(); closeGallery(); document.querySelector('${info.moreLink}').scrollIntoView({behavior:'smooth'});"` : ''}>${info.moreLabel}</a>` : ''}
           <a id="btnWhatsSvcModal" target="_blank" rel="noopener" class="btn btn-primary" style="font-size:13px; height:42px;">Consultar por WhatsApp</a>
         </div>
       `;
