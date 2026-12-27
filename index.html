@@ -45,7 +45,7 @@
             { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Fotos de producto y catálogo con IA", "url": "https://www.miguelpiscoya.com/catalogo-ia" } },
             { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Álbum digital familiar y árbol genealógico", "url": "https://www.miguelpiscoya.com/archivo-familiar" } },
             { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Diseño web para marcas y profesionales" } },
-            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Fotografía de eventos corporativos e institucionales" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Cobertura fotográfica de eventos educativos", "url": "https://www.miguelpiscoya.com/dossier" } },
             { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Branding y dirección de arte" } }
           ]
         }
@@ -207,6 +207,26 @@
       display:flex;
       flex-wrap:wrap;
       gap:12px;
+    }
+    .hero-links{
+      display:flex;
+      flex-wrap:wrap;
+      gap:8px 18px;
+      margin-top:20px;
+      font-size:14px;
+      font-weight:600;
+    }
+    .hero-links a{color:#111;text-decoration:underline;text-underline-offset:4px}
+    .hero-links a:hover{color:var(--muted)}
+    .svc-card.svc-main{border:2px solid #111}
+    .svc-sep{
+      grid-column:1 / -1;
+      margin:16px 0 0;
+      font-size:12px;
+      font-weight:700;
+      letter-spacing:.1em;
+      text-transform:uppercase;
+      color:var(--muted);
     }
     .btn{
       display:inline-flex;
@@ -845,12 +865,17 @@
     <section class="hero">
       <div class="container hero-grid">
         <div class="hero-text">
-          <div class="hero-kicker" data-i18n="heroKicker">Fotógrafo y director creativo en Lima · Contenido con IA · Web</div>
-          <h1 class="hero-title" data-i18n="heroHeadline">Contenido visual que hace crecer marcas.</h1>
-          <p class="hero-sub" data-i18n="heroSub">15 años de fotografía, video y dirección creativa, ahora potenciados con IA. Para instituciones, empresas y marcas de Perú, Canadá y Latinoamérica.</p>
+          <div class="hero-kicker" data-i18n="heroKicker">Fotógrafo y director creativo en Lima · Perú y Canadá</div>
+          <h1 class="hero-title" data-i18n="heroHeadline">Imágenes que cuentan tu historia y atraen clientes.</h1>
+          <p class="hero-sub" data-i18n="heroSub">Fotos de catálogo hechas con IA para tu tienda, cobertura fotográfica de eventos educativos, y álbumes digitales para tu familia. 15 años de experiencia, desde Lima.</p>
           <div class="hero-actions">
             <a href="#work" class="btn btn-primary" data-i18n="btnSeeWork">Ver trabajo</a>
             <a id="btnWhatsHero" target="_blank" rel="noopener" class="btn btn-secondary" data-i18n="btnQuote">Cotiza tu proyecto</a>
+          </div>
+          <div class="hero-links">
+            <a href="catalogo-ia" data-i18n="heroLink1">Fotos de catálogo con IA</a>
+            <a href="dossier" data-i18n="heroLink2">Cobertura de eventos educativos</a>
+            <a href="archivo-familiar" data-i18n="heroLink3">Álbum digital familiar</a>
           </div>
           <div class="trust">
             <span class="trust-label" data-i18n="trustLabel">Han confiado en mi trabajo</span>
@@ -991,7 +1016,7 @@
         <div style="display:flex; gap:16px; flex-wrap:wrap;">
           <a href="catalogo-ia" data-i18n="footerCat">Catálogo con IA</a>
           <a href="archivo-familiar" data-i18n="footerFam">Álbum familiar</a>
-          <a href="dossier" data-i18n="footerEdu">Colegios y universidades</a>
+          <a href="dossier" data-i18n="footerEdu">Eventos educativos</a>
           <a href="https://www.instagram.com/miguel_piscoya/" target="_blank" rel="noopener">Instagram</a>
           <a href="https://www.linkedin.com/in/miguel-piscoya-38762637/" target="_blank" rel="noopener">LinkedIn</a>
         </div>
@@ -1162,6 +1187,41 @@
           moreLabel: "See examples, prices and how it works"
         }
       },
+      colegios: {
+        id: "servicio-colegios",
+        es: {
+          title: "Cobertura de Eventos Educativos",
+          shortDesc: "Fotos de graduaciones, aniversarios y congresos de colegios y universidades, con entrega rápida para redes, retratos del personal y fotos de tu campus.",
+          propValue: "Los momentos más importantes de tu institución, bien cubiertos: imágenes listas para tus redes y un protocolo que cuida la imagen de tus estudiantes.",
+          itemsTitle: "¿Qué abarca el servicio?",
+          items: [
+            "<strong>Eventos:</strong> Graduaciones, aniversarios, clausuras y congresos, con entrega rápida para redes.",
+            "<strong>Retratos del personal:</strong> Docentes, directivos y equipos, con estilo uniforme.",
+            "<strong>Campus y espacios:</strong> Fotos del local para tu web, folletos y campañas de admisión.",
+            "<strong>Cuidado de la imagen:</strong> Protocolo para proteger la imagen de tus estudiantes y entrega rápida de fotos listas para redes."
+          ],
+          idealTitle: "Ideal para:",
+          ideal: "Colegios, institutos y universidades que quieren mostrar su trabajo y atraer nuevas familias o estudiantes.",
+          moreLink: "dossier",
+          moreLabel: "Ver el dossier con tarifas"
+        },
+        en: {
+          title: "Educational Event Coverage",
+          shortDesc: "Photos of graduations, anniversaries and conferences at schools and universities, with fast delivery for social media, staff portraits and campus photos.",
+          propValue: "Your institution shown with clarity and warmth: well-covered events, images ready for your social channels and a protocol that protects your students' image.",
+          itemsTitle: "What does this service include?",
+          items: [
+            "<strong>Events:</strong> Graduations, anniversaries, closing ceremonies and conferences, with fast delivery for social media.",
+            "<strong>Staff portraits:</strong> Teachers, administrators and teams, in a consistent style.",
+            "<strong>Campus and spaces:</strong> Photos of your facilities for your website, brochures and admissions campaigns.",
+            "<strong>Care for your students' image:</strong> A protocol to protect students' images, with fast delivery of photos ready for social media."
+          ],
+          idealTitle: "Ideal for:",
+          ideal: "Schools, institutes and universities that want to showcase their work and attract new families or students.",
+          moreLink: "dossier",
+          moreLabel: "See the dossier with rates (Spanish)"
+        }
+      },
       web: {
         id: "servicio-web",
         es: {
@@ -1198,7 +1258,7 @@
         es: {
           title: "Álbum Digital Familiar & Árbol Genealógico",
           shortDesc: "Escaneo tus fotos antiguas y las convierto en un álbum digital para toda la familia, con su árbol genealógico. Tu historia, a salvo y compartida.",
-          propValue: "Las fotos de tus abuelos no deberían quedarse en una caja. Las rescato, las digitalizo con cuidado y las reúno en un álbum digital privado que toda tu familia puede ver desde el celular, estén donde estén.",
+          propValue: "Las fotos de tus abuelos no deberían quedarse en una caja. Las rescato, las digitalizo, las limpio y mejoro su brillo, contraste y nitidez, y las reúno en un álbum digital privado que toda tu familia puede ver desde el celular, estén donde estén.",
           itemsTitle: "¿Qué abarca el servicio?",
           items: [
             "<strong>Escaneo profesional:</strong> Digitalización en alta calidad de fotos, documentos y recuerdos impresos.",
@@ -1214,7 +1274,7 @@
         en: {
           title: "Digital Family Album & Family Tree",
           shortDesc: "I scan your old photos and turn them into a digital album for the whole family, with your family tree. Your story, safe and shared.",
-          propValue: "Your grandparents' photos shouldn't stay in a box. I rescue them, digitize them carefully and bring them together in a private digital album your whole family can view on their phones, wherever they live.",
+          propValue: "Your grandparents' photos shouldn't stay in a box. I rescue them, digitize them, clean them up, enhance their brightness, contrast and sharpness, and bring them together in a private digital album your whole family can view on their phones, wherever they live.",
           itemsTitle: "What does this service include?",
           items: [
             "<strong>Professional scanning:</strong> High-quality digitization of photos, documents and printed memories.",
@@ -1366,13 +1426,17 @@
         navAbout: "Sobre mí",
         navContact: "Contacto",
 
-        heroKicker: "Fotógrafo y director creativo en Lima · Contenido con IA · Web",
-        heroHeadline: "Contenido visual que hace crecer marcas.",
-        heroSub: "15 años de fotografía, video y dirección creativa, ahora potenciados con IA. Para instituciones, empresas y marcas de Perú, Canadá y Latinoamérica.",
+        heroKicker: "Fotógrafo y director creativo en Lima · Perú y Canadá",
+        heroHeadline: "Imágenes que cuentan tu historia y atraen clientes.",
+        heroSub: "Fotos de catálogo hechas con IA para tu tienda, cobertura fotográfica de eventos educativos, y álbumes digitales para tu familia. 15 años de experiencia, desde Lima.",
+        heroLink1: "Fotos de catálogo con IA",
+        heroLink2: "Cobertura de eventos educativos",
+        heroLink3: "Álbum digital familiar",
         btnSeeWork: "Ver trabajo",
 
         servicesKicker: "Qué hago",
         servicesTitle: "Servicios",
+        svcOthers: "También hago",
 
         workKicker: "Selección",
         workTitle: "Portafolio",
@@ -1406,7 +1470,7 @@
         aiTitle: "Contenido creado con IA",
         footerCat: "Catálogo con IA",
         footerFam: "Álbum familiar",
-        footerEdu: "Colegios y universidades",
+        footerEdu: "Eventos educativos",
         aiSub: "Reels, anuncios y avatares creados con IA para marcas reales. Más contenido, en menos tiempo y sin rodaje, con guion, estética y edición bajo mi dirección creativa.",
         aiLabel: "Creado con IA",
         aiPlay: "Reproducir",
@@ -1434,13 +1498,17 @@
         navAbout: "About",
         navContact: "Contact",
 
-        heroKicker: "Photographer & creative director in Lima · AI content · Web",
-        heroHeadline: "Visual content that grows brands.",
-        heroSub: "15 years of photography, video and creative direction, now powered by AI. For institutions, companies and brands in Peru, Canada and Latin America.",
+        heroKicker: "Photographer & creative director in Lima · Peru and Canada",
+        heroHeadline: "Images that tell your story and bring you clients.",
+        heroSub: "AI-made catalog photos for your store, photo coverage of educational events, and digital albums for your family. 15 years of experience, from Lima.",
+        heroLink1: "AI catalog photos",
+        heroLink2: "Educational event coverage (ES)",
+        heroLink3: "Digital family album",
         btnSeeWork: "See work",
 
         servicesKicker: "What I do",
         servicesTitle: "Services",
+        svcOthers: "Also available",
 
         workKicker: "Selection",
         workTitle: "Portfolio",
@@ -1474,7 +1542,7 @@
         aiTitle: "AI-created content",
         footerCat: "AI catalog",
         footerFam: "Family album",
-        footerEdu: "Schools & universities",
+        footerEdu: "Educational events",
         aiSub: "Reels, ads and avatars made with AI for real brands. More content, in less time and without a shoot, with script, look and editing under my creative direction.",
         aiLabel: "Created with AI",
         aiPlay: "Play",
@@ -1577,12 +1645,23 @@
       if(!grid) return;
       grid.innerHTML = "";
 
-      Object.keys(SERVICES_DATA).forEach(key => {
+      // Prioridad: 3 servicios principales primero, el resto después
+      const MAIN = ["catalogo", "colegios", "familia"];
+      const ordered = MAIN.concat(Object.keys(SERVICES_DATA).filter(k => !MAIN.includes(k)));
+
+      ordered.forEach((key, i) => {
         const item = SERVICES_DATA[key];
         const info = item[LANG];
 
+        if (i === MAIN.length) {
+          const sep = document.createElement("div");
+          sep.className = "svc-sep";
+          sep.textContent = t("svcOthers");
+          grid.appendChild(sep);
+        }
+
         const card = document.createElement("div");
-        card.className = "svc-card";
+        card.className = "svc-card" + (i < MAIN.length ? " svc-main" : "");
         card.onclick = () => {
           window.location.hash = item.id;
           openServiceModal(key);
