@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://miguelpiscoya.com/sitemap.xml
+Sitemap: https://www.miguelpiscoya.com/sitemap.xml
